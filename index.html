@@ -815,7 +815,7 @@ window.addEventListener('load', function(){
 </script>
 <script>
 const cv=document.getElementById('c'),g=cv.getContext('2d'),sl=document.getElementById('sl');
-let VW,VH;const _isMobCap=(innerWidth<920||navigator.maxTouchPoints>0);let DPR=(window.matchMedia&&matchMedia('(pointer:coarse)').matches)?1.0:Math.min(devicePixelRatio||1,1.5);if(window.__BKA_IS_VIVO_VIA__)DPR=Math.min(DPR,1.5);function rs(){const w=innerWidth||document.documentElement.clientWidth||393,h=innerHeight||document.documentElement.clientHeight||851,nw=Math.max(1,Math.round(w*DPR)),nh=Math.max(1,Math.round(h*DPR));VW=w;VH=h;if(cv.width!==nw||cv.height!==nh){cv.width=nw;cv.height=nh;g.fillStyle='#1f3021';g.fillRect(0,0,nw,nh)}if(cv.style.width!==w+'px')cv.style.width=w+'px';if(cv.style.height!==h+'px')cv.style.height=h+'px'}addEventListener('resize',rs);rs();
+let VW,VH;const _isMobCap=(innerWidth<920||navigator.maxTouchPoints>0);const _bkaMobLock=(_isMobCap||window.__BKA_IS_VIVO_VIA__||(window.matchMedia&&matchMedia('(pointer:coarse)').matches));let DPR=_bkaMobLock?1.0:Math.min(devicePixelRatio||1,1.5);function rs(){const w=innerWidth||document.documentElement.clientWidth||393,h=innerHeight||document.documentElement.clientHeight||851;if(_bkaMobLock)DPR=1.0;const nw=Math.max(1,Math.round(w*DPR)),nh=Math.max(1,Math.round(h*DPR));VW=w;VH=h;if(Math.abs(cv.width-nw)>=2||Math.abs(cv.height-nh)>=2){cv.width=nw;cv.height=nh;g.fillStyle='#1b2b1e';g.fillRect(0,0,nw,nh)}if(cv.style.width!==w+'px')cv.style.width=w+'px';if(cv.style.height!==h+'px')cv.style.height=h+'px'}addEventListener('resize',rs);rs();
 const ZM=.78;let WW=5000,WH=3600,CX=2500,CY=1800;const rnd=(a,b)=>Math.floor(Math.random()*(b-a+1))+a,cl=(v,a,b)=>Math.max(a,Math.min(b,v));
 const WP={pistol:{n:'Súng lục',r:.5,d:20,s:.04,v:720,c:1,rg:520,mag:12,rl:1.2},
 smg:{n:'Tiểu liên',r:.08,d:6,s:.14,v:760,c:1,rg:460,mag:30,rl:1.8},
@@ -5464,7 +5464,7 @@ perf(raw){ema+=(Math.min(raw,.2)-ema)*.06;tm+=raw;if(tm>.7){tm=0;const mx=md==2?
 shot,spark,glue,hit,death,puff,boom,heal,pickup,dust,dash,halo,bullets,rocket:rocketFx,scan,step,draw,decals,lights}})();
 const fxb=document.getElementById('fxb'),GFL=['Tự động','Siêu đồ họa','ANTI-MAX','Cao','Thấp','Tắt','🔥 ULTIMATE'];
 function fxLbl(){const m=VFX.mode();fxb.textContent='✨ Đồ họa: '+GFL[m];fxb.title='Chạm để đổi mức đồ họa (F)';fxb.style.borderColor=m==6?'#ff6a2b':m==2?'#ffd84a':'';fxb.style.boxShadow=m==6?'0 0 16px rgba(255,106,43,0.65)':m==2?'0 0 12px rgba(255,216,74,0.45)':''}
-function gfxScale(){const m=VFX.mode(),ib=typeof IAB!='undefined'&&IAB,net=(typeof NC!='undefined'&&NC)||(typeof NET!='undefined'&&NET);let cap=m==6?(ib?1.25:1.5):m==2?(ib?1.2:1.45):m==1?(ib?1.2:1.45):m==3?1.25:m==4?1.0:m==5?1:(ib?1.15:1.3);if(net)cap*=.80;DPR=((window.matchMedia&&matchMedia('(pointer:coarse)').matches)||(net&&(innerWidth*innerHeight>900000)))?1.0:Math.max(1.0,Math.min(devicePixelRatio||1,Math.min(cap,1.5)));document.body.classList.toggle('gfx-low',m>=4);rs()}
+function gfxScale(){const m=VFX.mode(),ib=typeof IAB!='undefined'&&IAB,net=(typeof NC!='undefined'&&NC)||(typeof NET!='undefined'&&NET);let cap=m==6?(ib?1.25:1.5):m==2?(ib?1.2:1.45):m==1?(ib?1.2:1.45):m==3?1.25:m==4?1.0:m==5?1:(ib?1.15:1.3);if(net)cap*=.80;DPR=(_bkaMobLock||(net&&(innerWidth*innerHeight>900000)))?1.0:Math.max(1.0,Math.min(devicePixelRatio||1,Math.min(cap,1.5)));document.body.classList.toggle('gfx-low',m>=4);rs()}
 function gfxCycle(){VFX.setMode((VFX.mode()+1)%GFL.length);gfxScale();fxLbl();if(state=='play')KF.push({t:3,s:'Đồ họa: '+GFL[VFX.mode()],c:2})}
 fxb.onclick=gfxCycle;fxLbl();gfxScale();
 
@@ -6431,7 +6431,7 @@ g.lineWidth=3;g.strokeStyle='rgba(192,132,252,.85)';g.stroke();
 g.font='bold 12px system-ui';g.textAlign='center';g.fillStyle='#e9d5ff';g.fillText('🌌 SOLO',d.cx,d.cy+4);g.restore();
 }}}
 
-function draw(){if(document.hidden)return;const _nw=Math.max(1,Math.round(VW*DPR)),_nh=Math.max(1,Math.round(VH*DPR));if(cv.width!==_nw||cv.height!==_nh){rs();}g.setTransform(1,0,0,1,0,0);g.fillStyle='#1b2b1e';g.fillRect(0,0,cv.width,cv.height);g.setTransform(DPR,0,0,DPR,0,0);g.lineJoin='round';
+function draw(){if(document.hidden)return;if(_bkaMobLock)DPR=1.0;g.setTransform(1,0,0,1,0,0);g.fillStyle='#1b2b1e';g.fillRect(0,0,cv.width,cv.height);g.setTransform(DPR,0,0,DPR,0,0);g.lineJoin='round';
 const T=P.dead?(U.find(u=>u.team==P.team&&!u.dead)||P):P;
 const vw=VW/ZM,vh=VH/ZM;cam.x=vw>=WW?(WW-vw)/2:cl(T.x-vw/2,0,WW-vw);cam.y=vh>=WH?(WH-vh)/2:cl(T.y-vh/2,0,WH-vh);if(SHK>now){cam.x+=(Math.random()-.5)*14;cam.y+=(Math.random()-.5)*14}
 g.save();try{g.scale(ZM,ZM);g.translate(-cam.x,-cam.y);
@@ -12861,9 +12861,8 @@ body.chill-active #chillCtrl.menu-open {
   function applyDprO() {
     try {
       if (optOn) {
-        const target = DPR_TIERS[Math.min(ultraTier, DPR_TIERS.length - 1)];
-        if (typeof DPR !== 'undefined') DPR = target;
-        if (typeof rs === 'function') rs();
+        const target = (typeof _bkaMobLock !== 'undefined' && _bkaMobLock) ? 1.0 : DPR_TIERS[Math.min(ultraTier, DPR_TIERS.length - 1)];
+        if (typeof DPR !== 'undefined' && DPR !== target) { DPR = target; if (typeof rs === 'function') rs(); }
       } else if (_origGfxScale) {
         _origGfxScale();
       } else if (typeof rs === 'function') {
@@ -12875,10 +12874,9 @@ body.chill-active #chillCtrl.menu-open {
   if (typeof window.gfxScale === 'function') {
     window.gfxScale = function () {
       if (optOn) {
-        const target = DPR_TIERS[Math.min(ultraTier, DPR_TIERS.length - 1)];
-        if (typeof DPR !== 'undefined') DPR = target;
+        const target = (typeof _bkaMobLock !== 'undefined' && _bkaMobLock) ? 1.0 : DPR_TIERS[Math.min(ultraTier, DPR_TIERS.length - 1)];
         document.body.classList.add('gfx-low');
-        if (typeof rs === 'function') rs();
+        if (typeof DPR !== 'undefined' && DPR !== target) { DPR = target; if (typeof rs === 'function') rs(); }
         return;
       }
       return _origGfxScale.apply(this, arguments);
@@ -13933,7 +13931,7 @@ body.chill-active #chillCtrl.menu-open {
   function boostCrispness() {
     try {
       // Đảm bảo DPR không bị hạ quá mờ (mục tiêu 15-20 FPS vẫn sắc nét lung linh)
-      if (typeof DPR !== "undefined" && DPR < 0.88) {
+      if (typeof DPR !== "undefined" && DPR < 0.88 && !(typeof _bkaMobLock !== "undefined" && _bkaMobLock)) {
         DPR = 0.96;
         if (typeof rs === "function") rs();
       }
@@ -17490,9 +17488,7 @@ html, body, canvas#c {
   }
   function applyPrefs() {
     try {
-      var target = prefs.ultraRes
-        ? Math.min(window.devicePixelRatio || 1, _isMobCap ? 1.25 : 1.5)
-        : Math.min(window.devicePixelRatio || 1, _isMobCap ? 1.0 : 1.25);
+      var target = (typeof _bkaMobLock !== 'undefined' && _bkaMobLock) ? 1.0 : (prefs.ultraRes ? Math.min(window.devicePixelRatio || 1, 1.5) : Math.min(window.devicePixelRatio || 1, 1.25));
       if (typeof DPR !== "undefined" && Math.abs(DPR - target) > 0.02) {
         DPR = target;
         if (typeof rs === "function") rs();
@@ -18894,7 +18890,7 @@ html, body, canvas#c {
   function enforceSharpCanvas() {
     try {
       var target = (window.matchMedia && matchMedia("(pointer:coarse)").matches) ? 1.0 : Math.max(1.0, Math.min(window.devicePixelRatio || 1, 1.5));
-      if (typeof DPR !== "undefined" && (DPR < 1.0 || DPR > 1.6)) {
+      if (typeof DPR !== "undefined" && !(typeof _bkaMobLock !== "undefined" && _bkaMobLock) && (DPR < 1.0 || DPR > 1.6)) {
         DPR = target;
         if (typeof rs === "function") rs();
       }
